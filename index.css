@@ -31,36 +31,19 @@ body {
   flex-flow: column nowrap;
   justify-content: space-between;
   align-items: center;
-  overflow: hidden;
 }
 
 /* headerstyling */
-
-.heading {
-  position: relative;
-  width: 350px;
-  height: max-content;
+.header {
+  margin-top: 2rem;
   background: var(--cColor);
   border-radius: 10px;
-  padding: 2.5rem;
-  margin: 2rem 0 0 0;
+  padding: 1.2rem;
   overflow: hidden;
 }
 
-.header {
-  position: absolute;
-  top: 0;
-  z-index: 1;
-  background: transparent;
-  padding: 2.5rem;
-  width: 350px;
-}
-
 h1 {
-  position: absolute;
-  top: 50%;
-  z-index: 1;
-  transform: translateY(-50%);
+  width: 350px;
   text-transform: uppercase;
   font-weight: bold;
   font-family: var(--f-family);
@@ -73,19 +56,13 @@ h1 {
   animation: slidein 5s linear infinite both;
 }
 
-span {
-  white-space: nowrap;
-  display: block;
-  width: 350px;
-}
-
 @keyframes slidein {
   0% {
-    transform: translateX(-100%) translateY(-50%);
+    transform: translateX(-100%);
   }
 
   100% {
-    transform: translateX(100%) translateY(-50%);
+    transform: translateX(100%);
   }
 }
 
