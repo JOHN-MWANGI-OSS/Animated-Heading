@@ -24,28 +24,29 @@ body {
   flex-flow: column nowrap;
   justify-content: space-between;
   align-items: center;
-  overflow: hidden;
-  position: relative;
+  overflow: hidden
 }
 
 /* headerstyling */
 
 .heading {
-    position: absolute;
+    position: relative;
     width: 350px;
     height: max-content;
+    outline: 1px solid rgba(255, 255, 255, 0.451);
+    border-radius: 10px;
     padding: 2.5rem;
     margin: 2rem 0 0 0;
+    overflow: hidden;
+    box-shadow: -2px -2px 5px white,
+                 2px 2px 5px grey;
 }
 
 .header {
   position: absolute;
   top: 0;
-  left: 0;
   z-index: 1;
   background: transparent;
-  outline: 1px solid white;
-  border-radius: 1rem;
   padding: 2.5rem;
   width: 350px;
 }
@@ -76,23 +77,9 @@ span {
 @keyframes slidein {
   0% {
     transform: translateX(-100%) translateY(-50%);
-    opacity: 0;
-  }
-
-  25% {
-    opacity: 1;
-  }
-
-  50% {
-    opacity: 1;
-  }
-
-  75% {
-    opacity: 1;
   }
 
   100% {
     transform: translateX(100%) translateY(-50%);
-    opacity: 0;
   }
 }
