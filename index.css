@@ -13,6 +13,12 @@ html {
   --bColor: #000;
   --cColor: #222;
   --f-family: Arial, Helvetica, sans-serif;
+  --front: rgba(255, 166, 0, 0.416);
+  --back: rgba(0, 255, 21, 0.416);
+  --left: rgba(0, 42, 255, 0.416);
+  --right: rgba(255, 0, 85, 0.416);
+  --top: rgba(255, 0, 0, 0.416);
+  --bottom: rgba(255, 0, 255, 0.416);
 }
 
 /* bodystyling */
@@ -33,13 +39,11 @@ body {
     position: relative;
     width: 350px;
     height: max-content;
-    outline: 1px solid rgba(255, 255, 255, 0.451);
+    background: var(--cColor);
     border-radius: 10px;
     padding: 2.5rem;
     margin: 2rem 0 0 0;
     overflow: hidden;
-    box-shadow: -2px -2px 5px white,
-                 2px 2px 5px grey;
 }
 
 .header {
@@ -82,4 +86,80 @@ span {
   100% {
     transform: translateX(100%) translateY(-50%);
   }
+}
+
+/* box styles */
+
+.box-section {
+    background: var(--cColor);
+    width: 400px;
+    aspect-ratio: 1;
+    font-size: 400px;
+    border-radius: 10px;
+}
+
+.container {
+    width: inherit;
+    aspect-ratio: 1;
+    font-size: 400px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 800px;
+    perspective-origin: top right;
+}
+
+.box {
+    height: 0.5em;
+    width: 0.5em;
+    transform-style: preserve-3d;
+    position: relative;
+    animation: spin 10s linear infinite;
+}
+
+.side {
+    position: absolute;
+    width: inherit;
+    aspect-ratio: 1;
+    border: 1px solid white;
+}
+
+.front {
+    transform: translateZ(100px);
+    background: var(--front);
+}
+
+.back {
+    transform: rotateY(180deg) translateZ(100px);
+    background: var(--back);
+}
+
+.left {
+   transform: rotateY(90deg) translateZ(100px);
+   background: var(--left);
+}
+
+.right {
+    transform: rotateY(-90deg) translateZ(100px);
+    background: var(--right);
+}
+
+.top {
+    transform: translateY(-100px) rotateX(90deg);
+    background: var(--top);
+}
+
+.bottom {
+    transform: translateY(100px) rotateX(90deg);
+    background: var(--bottom);
+}
+
+@keyframes spin {
+    0% {
+        transform: rotateY(0deg) rotateX(720deg) rotateX(0deg);
+    }
+
+    100% {
+        transform: rotateY(360deg) rotateX(0deg) rotateZ(360deg);
+    }
 }
